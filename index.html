@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Day Written For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--pink:#f4c5d9;
+--rose:#d88baa;
+--cream:#fff0f4;
+--gold:#e9d4a5;
+}
+
+body{
+background:#130d17;
+color:var(--cream);
+font-family:'Cormorant Garamond',serif;
+overflow:hidden;
+}
+
+.scene{
+position:absolute;
+inset:0;
+height:100dvh;
+width:100%;
+display:none;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:28px 23px;
+overflow-y:auto;
+background:
+radial-gradient(ellipse at 50% 40%,#58344d 0%,#291b30 48%,#120d17 100%);
+}
+
+.scene.active{
+display:flex;
+animation:sceneIn 1.2s ease;
+}
+
+@keyframes sceneIn{
+from{opacity:0;transform:scale(1.06)}
+to{opacity:1;transform:scale(1)}
+}
+
+.scene:before{
+content:"";
+position:absolute;
+inset:15px;
+border:1px solid #f4c5d933;
+pointer-events:none;
+}
+
+.eyebrow{
+font-family:Arial,sans-serif;
+font-size:9px;
+letter-spacing:5px;
+color:var(--gold);
+margin-bottom:24px;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-weight:400;
+font-size:clamp(38px,10vw,66px);
+line-height:1.2;
+color:var(--pink);
+margin:15px 0;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-weight:400;
+font-size:clamp(23px,6vw,34px);
+color:var(--pink);
+margin:14px 0;
+}
+
+p{
+font-size:21px;
+line-height:1.65;
+max-width:470px;
+color:#f9e8ef;
+margin:12px auto;
+}
+
+.italic{font-style:italic}
+
+button{
+font-family:'Cormorant Garamond',serif;
+font-size:19px;
+letter-spacing:1px;
+color:#38202e;
+background:linear-gradient(120deg,#f9dbe7,#d995b2);
+border:1px solid #fff0f5;
+border-radius:40px;
+padding:12px 30px;
+margin:22px 5px 5px;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{transform:translateY(-3px);box-shadow:0 0 25px #e99cbd77}
+
+.ornament{
+font-size:35px;
+color:var(--gold);
+margin:12px;
+}
+
+.big{
+font-size:80px;
+filter:drop-shadow(0 0 20px #e99cbd);
+}
+
+.divider{
+width:75px;
+height:1px;
+background:var(--gold);
+margin:22px auto;
+}
+
+.glow{
+text-shadow:0 0 12px #e99cbd,0 0 35px #d88baa;
+animation:pulse 2.5s infinite alternate;
+}
+
+@keyframes pulse{
+to{filter:brightness(1.4)}
+}
+
+.paper{
+max-width:470px;
+width:100%;
+padding:25px;
+border:1px solid #e9c0d2;
+background:#fff0f4;
+color:#634052;
+box-shadow:0 0 35px #e99cbd33;
+font-size:19px;
+line-height:1.8;
+}
+
+.paper p{color:#634052;font-size:19px}
+
+.envelope{
+font-size:90px;
+cursor:pointer;
+animation:float 2.2s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{transform:translateY(-12px) rotate(3deg)}
+}
+
+.giftrow{
+display:flex;
+justify-content:center;
+gap:22px;
+flex-wrap:wrap;
+margin:25px 0;
+}
+
+.gift{
+font-size:57px;
+cursor:pointer;
+transition:.4s;
+animation:float 2s infinite;
+}
+
+.gift:hover{transform:scale(1.2)}
+
+.message{
+font-size:21px;
+color:var(--gold);
+min-height:65px;
+line-height:1.5;
+}
+
+.stars{
+font-size:45px;
+animation:twinkle 1.5s infinite alternate;
+}
+
+@keyframes twinkle{
+to{opacity:.4;transform:scale(.85)}
+}
+
+.cake{
+font-size:100px;
+animation:cake 1.5s infinite alternate;
+}
+
+@keyframes cake{
+to{transform:translateY(-12px)}
+}
+
+.petals{
+position:fixed;
+top:-30px;
+z-index:5;
+pointer-events:none;
+animation:petalfall linear forwards;
+}
+
+@keyframes petalfall{
+to{transform:translateY(110vh) rotate(500deg);opacity:0}
+}
+
+#progress{
+position:fixed;
+bottom:12px;
+width:100%;
+text-align:center;
+font:10px Arial;
+letter-spacing:3px;
+color:#eac1d3;
+z-index:10;
+}
+
+#musicBtn{
+position:fixed;
+top:20px;
+right:20px;
+z-index:20;
+font:12px Arial;
+padding:8px 12px;
+margin:0;
+background:#ffffff18;
+color:white;
+border:1px solid #ffffff55;
+}
+
+</style>
+</head>
+
+<body>
+
+<button id="musicBtn" onclick="toggleMusic()">♫ Music OFF</button>
+
+<!-- SCENE 1 -->
+
+<div class="scene active" id="s0">
+<div class="eyebrow">A STORY MADE OF GRATITUDE</div>
+<div class="ornament">✧ ── ♡ ── ✧</div>
+<h1 class="glow">A Beautiful Day<br>For A Beautiful Soul</h1>
+<p class="italic">Some people deserve more than just a birthday wish...</p>
+<div class="divider"></div>
+<button onclick="go(1)">Turn the page ♡</button>
+</div>
+
+<!-- SCENE 2 -->
+
+<div class="scene" id="s1">
+<div class="eyebrow">27 • DECEMBER • 2026</div>
+<div class="big">🌙</div>
+<h1>Today is yours.</h1>
+<p>And somewhere in this world, someone is quietly grateful that you exist.</p>
+<div class="ornament">✧</div>
+<button onclick="go(2)">Discover your surprise</button>
+</div>
+
+<!-- SCENE 3 -->
+
+<div class="scene" id="s2">
+<div class="eyebrow">A LITTLE SOMETHING FROM MY HEART</div>
+<div class="envelope" onclick="openLetter()">✉️</div>
+<h2>A Letter I Couldn't Say Aloud</h2>
+<p class="italic">Tap the envelope to open a few words I've kept in my heart.</p>
+<div id="letter" class="paper" style="display:none">
+Dear Mam,
+<br><br>
+I wish you could see yourself through the eyes of someone whose life you have touched.
+<br><br>
+You have been a teacher, a guide, a source of encouragement and a beautiful reminder that kindness still exists in the simplest moments.
+<br><br>
+I may not have countless memories of meeting you in person, but I have so many moments of feeling understood, supported and inspired.
+<br><br>
+Thank you for being a meaningful part of my story.
+<br><br>
+<em>Some people are unforgettable without even trying. You are one of them. ♡</em>
+</div>
+<button onclick="go(3)">A little adventure →</button>
+</div>
+
+<!-- SCENE 4 -->
+
+<div class="scene" id="s3">
+<div class="eyebrow">THREE LITTLE WISHES</div>
+<h1>Choose Your Magic</h1>
+<p>Every little gift carries a wish for your new chapter.</p>
+<div class="giftrow">
+<span class="gift" onclick="gift(0)">🎀</span>
+<span class="gift" onclick="gift(1)">🎁</span>
+<span class="gift" onclick="gift(2)">🗝️</span>
+</div>
+<div class="divider"></div>
+<div class="message" id="giftText">Choose any gift to reveal its secret.</div>
+<button onclick="go(4)">What's next? ♡</button>
+</div>
+
+<!-- SCENE 5 -->
+
+<div class="scene" id="s4">
+<div class="eyebrow">A WISH HIDDEN IN THE STARS</div>
+<div class="stars">✧ ✦ ✧</div>
+<h1>Dear Universe...</h1>
+<p class="italic">May this beautiful soul receive the happiness she has given to others.</p>
+<div class="divider"></div>
+<p>More peaceful mornings. More answered prayers. More reasons to smile.</p>
+<button onclick="makeWish()">Send this wish ✨</button>
+<div class="message" id="wishText"></div>
+<button onclick="go(5)">Continue the story</button>
+</div>
+
+<!-- SCENE 6 -->
+
+<div class="scene" id="s5">
+<div class="eyebrow">MY MOST IMPORTANT WISH</div>
+<div class="big">🤲🏻</div>
+<h1>A Prayer For You</h1>
+<div class="paper">
+May Allah grant you complete health and beautiful peace.
+<br><br>
+May every burden become lighter, every difficulty find an ease, and every sincere dua receive a beautiful answer.
+<br><br>
+May your life be filled with barakah, your heart with contentment and your days with happiness.
+<br><br>
+May Allah protect you always, keep you surrounded by goodness and bless you with countless beautiful moments.
+<br><br>
+<strong>Ameen Ya Rabb. 🤍</strong>
+</div>
+<button onclick="go(6)">One more moment...</button>
+</div>
+
+<!-- SCENE 7 -->
+
+<div class="scene" id="s6">
+<div class="eyebrow">IT'S TIME TO CELEBRATE</div>
+<div class="cake">🎂</div>
+<h1 class="glow">Happy Birthday!</h1>
+<h2>My Dearest Mam</h2>
+<div class="divider"></div>
+<p>May this new chapter be the gentlest, happiest and most blessed one yet.</p>
+<button onclick="go(7)">The final page ♡</button>
+</div>
+
+<!-- SCENE 8 -->
+
+<div class="scene" id="s7">
+<div class="eyebrow">A NOTE TO REMEMBER</div>
+<div class="ornament">🌷</div>
+<h1 class="glow">You Are A Blessing.</h1>
+<p>
+If I could give you one gift, it would be the ability to see how much good you bring into other people's lives.
+<br><br>
+Thank you for every reminder, every lesson, every kind word and every moment you made a difference.
+</p>
+<div class="divider"></div>
+<h2>Happy Birthday, Mam. ♡</h2>
+<p class="italic">Some bonds are written in the heart, not in distance.</p>
+<div class="ornament">✧ ♡ ✧</div>
+<p class="eyebrow">WITH DUAS, GRATITUDE & LOVE</p>
+<button onclick="go(0)">Read it all again ↺</button>
+</div>
+
+<div id="progress">01 / 08</div>
+
+<script>
+let current=0;
+
+function go(n){
+current=n;
+document.querySelectorAll('.scene').forEach((el,i)=>{
+el.classList.toggle('active',i===n);
+});
+document.getElementById('progress').textContent=
+String(n+1).padStart(2,'0')+' / 08';
+}
+
+function openLetter(){
+document.getElementById('letter').style.display='block';
+}
+
+const wishes=[
+"🎀 May your days always be wrapped in happiness.",
+"🎁 May life surprise you with beautiful blessings.",
+"🗝️ May every door leading to goodness open for you."
+];
+
+function gift(n){
+document.getElementById('giftText').textContent=wishes[n];
+}
+
+function makeWish(){
+document.getElementById('wishText').textContent=
+"✧ Your wish has been sent with a thousand duas. 🤍";
+}
+
+function petals(){
+let p=document.createElement('div');
+p.className='petals';
+p.textContent=['✧','♡','🌸','✿','·'][Math.floor(Math.random()*5)];
+p.style.left=Math.random()*100+'vw';
+p.style.fontSize=(15+Math.random()*20)+'px';
+p.style.animationDuration=(6+Math.random()*7)+'s';
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),14000);
+}
+setInterval(petals,450);
+
+// Optional original background ambience
+let audioContext=null;
+let musicOn=false;
+let musicTimer=null;
+let noteIndex=0;
+let notes=[261.63,329.63,392,329.63,293.66,349.23,440,392];
+
+function toggleMusic(){
+musicOn=!musicOn;
+document.getElementById('musicBtn').textContent=
+musicOn?'♫ Music ON':'♫ Music OFF';
+
+if(musicOn){
+try{
+audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+audioContext.resume();
+playNote();
+musicTimer=setInterval(playNote,650);
+}catch(e){
+musicOn=false;
+document.getElementById('musicBtn').textContent='♫ Music OFF';
+}
+}else{
+clearInterval(musicTimer);
+}
+}
+
+function playNote(){
+if(!musicOn||!audioContext)return;
+let osc=audioContext.createOscillator();
+let gain=audioContext.createGain();
+osc.type='sine';
+osc.frequency.value=notes[noteIndex++%notes.length];
+gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+gain.gain.exponentialRampToValueAtTime(0.035,audioContext.currentTime+0.08);
+gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+0.5);
+osc.connect(gain);
+gain.connect(audioContext.destination);
+osc.start();
+osc.stop(audioContext.currentTime+0.55);
+}
+</script>
+
+</body>
+</html>
